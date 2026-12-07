@@ -2,10 +2,17 @@
 
 import { useEffect } from "react";
 
-/** One observer for every [data-reveal] element on the page. */
+const SELECTOR = "[data-reveal], [data-stagger], [data-words], [data-inview]";
+
+/** One observer for every scroll-revealed element on the page. */
 export function RevealObserver() {
   useEffect(() => {
-    const elements = document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)");
+    // Number stagger children so CSS can delay each one.
+    document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((parent) => {
+      Array.from(parent.children).forEach((child, i) => (child as HTMLElement).style.setProperty("--i", String(i)));
+    });
+
+    const elements = document.querySelectorAll<HTMLElement>(SELECTOR);
     if (!("IntersectionObserver" in window)) {
       elements.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -20,7 +27,7 @@ export function RevealObserver() {
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
     );
 
     elements.forEach((el) => observer.observe(el));

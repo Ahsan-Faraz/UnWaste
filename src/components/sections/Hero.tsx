@@ -1,83 +1,101 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ClayDroplet, ClayReflection } from "../ClayDroplet";
 import { CtaLink } from "../CtaLink";
-import { HeroIllustration } from "../HeroIllustration";
-import { Container, Eyebrow, cn } from "../ui";
+import { Container } from "../ui";
 
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+const ring = (s: number) => ({ "--r": `${s}s` }) as CSSProperties;
+
+/**
+ * One idea, one screen: a dark sky, a still sea, and the clay droplet resting on it.
+ * The leak, caught. Slow rings spread across the water; nothing else moves.
+ * Everything is sized from the viewport height so it always fits on one screen.
+ */
 export function Hero() {
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#0B1B2B_0%,#0F3B3A_45%,#10B981_100%)] pt-28 md:pt-36"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[linear-gradient(180deg,#07131D_0%,#0A1C27_45%,#0D3536_100%)]"
     >
-      <Container className="relative z-10 flex flex-col items-center text-center">
-        <Eyebrow>For performance &amp; paid media agencies</Eyebrow>
+      <Container className="relative flex flex-col items-center pt-[clamp(5.25rem,13svh,8.5rem)] text-center">
+        <p
+          className="hero-in text-[11px] font-semibold tracking-[0.2em] text-emerald-300/90 uppercase sm:text-xs"
+          style={d(0)}
+        >
+          For performance &amp; paid media agencies
+        </p>
 
         <h1
           id="hero-heading"
-          className="mt-6 max-w-[17ch] text-[36px] leading-[1.08] font-bold !text-white sm:text-[44px] md:text-[56px] lg:text-[62px]"
+          className="hero-in mt-[clamp(0.75rem,2.5svh,1.5rem)] text-[34px] leading-[1.04] font-bold tracking-[-0.04em] !text-white min-[400px]:text-[38px] sm:text-[52px] md:text-[length:min(64px,8.5svh)] lg:text-[length:min(78px,9svh)]"
+          style={d(80)}
         >
-          Your agency is leaking revenue. We&rsquo;ll show you where.
+          Your agency is{" "}
+          <span className="pr-[0.04em] font-serif text-[1.08em] font-normal tracking-[-0.01em] text-emerald-300 italic">
+            leaking revenue.
+          </span>
+          <br className="hidden sm:block" /> We&rsquo;ll show you where.
         </h1>
 
-        <p className="mt-5 max-w-[620px] text-base leading-relaxed text-white/85 md:mt-6 md:text-lg">
-          Wasted ad spend, leads that never get followed up, and hours lost to manual reporting all eat
-          your margin. Unwaste for Marketing finds those leaks and fixes them with AI.
+        <p
+          className="hero-in mt-[clamp(0.75rem,2.5svh,1.5rem)] max-w-[560px] text-[15px] leading-relaxed text-white/65 sm:text-lg"
+          style={d(180)}
+        >
+          Wasted ad spend, leads that never get followed up, and hours lost to manual reporting all eat your
+          margin. Unwaste for Marketing finds those leaks and fixes them with AI.
         </p>
 
-        <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
-          <CtaLink location="hero" size="lg" className="w-full sm:w-auto">
+        <div className="hero-in mt-[clamp(1.25rem,4svh,2.25rem)] flex w-full flex-col items-center sm:w-auto" style={d(280)}>
+          <CtaLink location="hero" variant="white" size="lg" className="group w-full sm:w-auto">
             Get My Free Revenue Leak Audit
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2} aria-hidden="true" />
           </CtaLink>
-          <a
-            href="#how-it-works"
-            className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-white/30 px-7 text-base font-semibold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 sm:w-auto"
-          >
-            See how it works
-            <ArrowDown className="size-4" strokeWidth={2} aria-hidden="true" />
-          </a>
-        </div>
-
-        <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[13px] text-white/75 sm:text-sm">
-          {["Free", "No commitment", "Report delivered in 72 hours"].map((item, i) => (
-            <li
-              key={item}
-              className={cn(
-                "flex items-center justify-center gap-2.5 whitespace-nowrap",
-                i === 2 && "basis-full min-[420px]:basis-auto",
-              )}
-            >
-              {i > 0 && (
-                <span aria-hidden="true" className={cn(i === 2 && "hidden min-[420px]:inline")}>
-                  ·
-                </span>
-              )}
-              {item}
-            </li>
-          ))}
-        </ul>
-
-        <div className="relative mt-10 w-full max-w-[420px] md:mt-12">
-          <div
-            aria-hidden="true"
-            className="absolute inset-[-12%] -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.2),transparent)]"
-          />
-          <HeroIllustration className="relative h-auto w-full" />
+          <ul className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[13px] text-white/55 sm:mt-4 sm:gap-x-2.5">
+            {["Free", "No commitment", "Report delivered in 72 hours"].map((item, i) => (
+              <li key={item} className="flex items-center gap-2.5 whitespace-nowrap">
+                {i > 0 && (
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    ·
+                  </span>
+                )}
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
 
-      {/* Layered emerald waves fading into the white section below */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 160"
-        preserveAspectRatio="none"
-        className="relative z-0 -mt-16 -mb-px block h-[90px] w-full md:-mt-20 md:h-[150px]"
-      >
-        <path d="M0 64c180-40 360-48 540-16s360 56 540 32 270-56 360-48v128H0Z" fill="#34D399" opacity="0.55" />
-        <path d="M0 92c200-36 400-36 600-6s380 44 560 18 220-40 280-38v94H0Z" fill="#6EE7B7" opacity="0.75" />
-        <path d="M0 116c220-26 420-24 620 2s400 30 560 10 200-26 260-24v56H0Z" fill="#A7F3D0" />
-        <path d="M0 138c240-16 480-14 720 4s480 16 720-2v20H0Z" fill="#FFFFFF" />
-      </svg>
+      {/* The stage: horizon, still water, the droplet and its reflection */}
+      <div aria-hidden="true" className="pointer-events-none relative min-h-[clamp(140px,27svh,420px)] flex-1 [@media(max-height:640px)]:min-h-[120px]">
+        {/* Light rising from the horizon behind the droplet */}
+        <div className="absolute bottom-[44%] left-1/2 aspect-[2/1] w-[min(1000px,160vw)] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(52_211_153/0.32),transparent)]" />
+
+        {/* Water: bright at the horizon, fading to the page below */}
+        <div className="absolute inset-x-0 bottom-0 h-[44%] bg-[linear-gradient(180deg,#0F5C4A_0%,#129C72_16%,#34D399_36%,#A7F0D2_64%,#ECFDF5_86%,#FFFFFF_100%)]" />
+        {/* Haze where sea meets sky */}
+        <div className="absolute inset-x-0 bottom-[44%] h-[18%] bg-[linear-gradient(180deg,transparent,rgb(16_185_129/0.18))]" />
+        <div className="absolute inset-x-0 bottom-[44%] h-px bg-gradient-to-r from-transparent via-emerald-200/70 to-transparent" />
+
+        {/* Rings spreading slowly from where the droplet rests */}
+        {[0, 2.5, 5].map((s) => (
+          <div
+            key={s}
+            className="absolute bottom-[22%] left-1/2 aspect-[7/1] w-[min(1100px,190vw)] -translate-x-1/2 translate-y-1/2"
+          >
+            <span className="ripple-ring block size-full rounded-[50%] border border-white/80" style={ring(s)} />
+          </div>
+        ))}
+
+        {/* Reflection, then the droplet itself (its base sits on the 22% line) */}
+        <div className="absolute top-[78%] left-1/2 aspect-[200/220] h-[56%] max-h-[260px] -translate-x-1/2 -translate-y-[10%] opacity-30 [mask-image:linear-gradient(180deg,black,transparent_55%)]">
+          <ClayReflection />
+        </div>
+        <div className="absolute bottom-[22%] left-1/2 aspect-[200/220] h-[56%] max-h-[260px] -translate-x-1/2 translate-y-[10%]">
+          <ClayDroplet />
+        </div>
+      </div>
     </section>
   );
 }

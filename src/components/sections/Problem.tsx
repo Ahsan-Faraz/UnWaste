@@ -1,119 +1,134 @@
 import { Clock, Inbox, TrendingDown } from "lucide-react";
-import type { ReactNode } from "react";
-import { H2, IconTile, Reveal, Section } from "../ui";
+import type { CSSProperties } from "react";
+import { Reveal, SectionHeader, Words } from "../ui";
 
-function LeakTag({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex shrink-0 items-center rounded-full bg-leak-100 px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-leak-800">
-      {children}
-    </span>
-  );
-}
-
-function SpendVisual() {
-  return (
-    <div className="rounded-xl border border-line bg-soft p-3.5">
-      <p className="text-xs text-muted">Campaign spend this month</p>
-      <div className="mt-1 flex items-center justify-between gap-2">
-        <span className="font-display text-xl font-bold text-ink-900 tabular-nums">$18,240</span>
-        <LeakTag>-31% ROAS</LeakTag>
-      </div>
-    </div>
-  );
-}
-
-const leads = [
-  { name: "J. Carter", tag: "No reply · 3 days" },
-  { name: "M. Lopez", tag: "No reply · 6 days" },
-  { name: "S. Patel", tag: "No reply · 3 days" },
-];
-
-function LeadsVisual() {
-  return (
-    <ul className="divide-y divide-line rounded-xl border border-line bg-soft px-3.5">
-      {leads.map((lead) => (
-        <li key={lead.name} className="flex items-center justify-between gap-2 py-2">
-          <span className="flex min-w-0 items-center gap-2">
-            <span aria-hidden="true" className="size-5 shrink-0 rounded-full bg-line" />
-            <span className="truncate text-xs font-medium text-ink-700">{lead.name}</span>
-          </span>
-          <LeakTag>{lead.tag}</LeakTag>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function HoursVisual() {
-  return (
-    <div className="rounded-xl border border-line bg-soft p-3.5">
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-xs text-muted">Hours on reporting this week</p>
-        <span className="font-display text-xl font-bold text-ink-900 tabular-nums">23h</span>
-      </div>
-      <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-line">
-        <div className="h-full w-[72%] rounded-full bg-leak-500" />
-      </div>
-    </div>
-  );
-}
-
-const problems = [
+const leaks = [
   {
     icon: TrendingDown,
     title: "Wasted ad spend",
     text: "Budgets keep running on campaigns that stopped working weeks ago. Nobody catches it until the client does.",
-    visual: <SpendVisual />,
+    symptom: "-31% ROAS",
   },
   {
     icon: Inbox,
     title: "Missed leads",
     text: "Leads from your campaigns sit in forms, inboxes and CRMs, and get followed up slowly or not at all.",
-    visual: <LeadsVisual />,
+    symptom: "No reply · 6 days",
   },
   {
     icon: Clock,
     title: "Manual work",
     text: "Your team spends hours every week pulling reports, copying data and updating spreadsheets instead of growing accounts.",
-    visual: <HoursVisual />,
+    symptom: "23h on reports this week",
   },
 ];
 
+function Drips() {
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute top-full left-1/2 h-14 w-6 -translate-x-1/2">
+      {[0, 1, 2].map((j) => (
+        <span
+          key={j}
+          className="drip absolute top-1 left-1/2 -ml-[3px] block h-2 w-1.5 rounded-full bg-leak-500"
+          style={{ "--j": j } as CSSProperties}
+        />
+      ))}
+    </span>
+  );
+}
+
+function PipeEnd({ label, faded }: { label: string; faded?: boolean }) {
+  return (
+    <span
+      className={
+        faded
+          ? "rounded-full border border-dashed border-leak-500/50 bg-white px-3 py-1 text-xs font-semibold whitespace-nowrap text-leak-800"
+          : "rounded-full bg-ink-900 px-3 py-1 text-xs font-semibold whitespace-nowrap text-white"
+      }
+    >
+      {label}
+    </span>
+  );
+}
+
 export function Problem() {
   return (
-    <Section labelledBy="problem-heading" className="!pt-10 md:!pt-16">
-      <Reveal className="mx-auto max-w-2xl text-center">
-        <H2 id="problem-heading">Growth is hiding the leaks</H2>
-        <p className="mt-4 text-body md:text-lg">
-          The more clients you take on, the more money slips through the cracks, and nobody has time to
-          look.
-        </p>
-      </Reveal>
+    <section aria-labelledby="problem-heading" className="relative bg-white py-20 md:py-28">
+      <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-6">
+        <SectionHeader
+          eyebrow="The problem"
+          title="Growth is hiding the leaks"
+          titleId="problem-heading"
+          intro="The more clients you take on, the more money slips through the cracks, and nobody has time to look."
+        />
 
-      <ul className="mx-auto mt-10 grid max-w-[560px] gap-5 md:mt-14 md:gap-6 lg:max-w-none lg:grid-cols-3">
-        {problems.map((p, i) => (
-          <Reveal
-            as="li"
-            key={p.title}
-            delay={i * 80}
-            className="flex flex-col rounded-[20px] border border-line bg-white p-6 shadow-soft"
-          >
-            <IconTile icon={p.icon} tone="leak" />
-            <h3 className="mt-5 text-xl font-bold">{p.title}</h3>
-            <p className="mt-2 flex-1 text-[15px] leading-relaxed md:text-base">{p.text}</p>
-            <div className="mt-6" aria-hidden="true">
-              {p.visual}
+        {/* The revenue pipeline: each pain point is a leak along the pipe */}
+        <div data-inview="" className="pipeline relative mt-14 md:mt-20">
+          {/* Desktop: horizontal pipe */}
+          <div aria-hidden="true" className="absolute inset-x-0 top-7 hidden items-center gap-3 lg:flex">
+            <PipeEnd label="Revenue in" />
+            <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-line">
+              <div className="pipe-fill absolute inset-0 origin-left rounded-full bg-[linear-gradient(90deg,#059669_0%,#10B981_35%,#6EE7B7_70%,#FDBA74_100%)] [clip-path:polygon(0_0,100%_30%,100%_70%,0_100%)]" />
             </div>
-          </Reveal>
-        ))}
-      </ul>
-      <p className="mt-3 text-center text-xs text-muted">Example figures for illustration only.</p>
+            <PipeEnd label="Margin left" faded />
+          </div>
 
-      <Reveal>
-        <p className="mx-auto mt-12 max-w-2xl text-center font-display text-[22px] leading-snug font-bold tracking-[-0.02em] text-ink-900 md:mt-16 md:text-[28px]">
-          Each one costs you margin. Together, they cost you <span className="text-leak-700">clients</span>.
-        </p>
-      </Reveal>
-    </Section>
+          {/* Mobile/tablet: vertical pipe */}
+          <div aria-hidden="true" className="absolute top-0 bottom-0 left-7 flex w-0 flex-col items-center lg:hidden">
+            <div className="relative w-3 flex-1 overflow-hidden rounded-full bg-line">
+              <div className="pipe-fill absolute inset-0 origin-top rounded-full bg-[linear-gradient(180deg,#059669_0%,#10B981_35%,#6EE7B7_70%,#FDBA74_100%)]" />
+            </div>
+          </div>
+
+          <ol className="relative grid gap-12 lg:grid-cols-3 lg:gap-10 lg:px-28">
+            {leaks.map((leak, i) => (
+              <li
+                key={leak.title}
+                className="grid grid-cols-[56px_1fr] gap-x-5 lg:flex lg:flex-col lg:items-center lg:text-center"
+                style={{ "--i": i } as CSSProperties}
+              >
+                <div className="leak-node relative">
+                  <span className="relative z-10 inline-flex size-14 items-center justify-center rounded-full bg-white text-leak-700 shadow-[0_0_0_6px_white,0_0_0_7px_rgb(249_115_22/0.35),0_8px_20px_-6px_rgb(249_115_22/0.45)]">
+                    <leak.icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <Drips />
+                </div>
+                <div className="lg:mt-16">
+                  <span className="inline-flex rounded-full bg-leak-100 px-2.5 py-1 text-[11px] font-semibold text-leak-800 tabular-nums">
+                    {leak.symptom}
+                  </span>
+                  <h3 className="mt-3 text-[22px] font-bold">
+                    <span className="mr-2 text-leak-700 tabular-nums">0{i + 1}</span>
+                    {leak.title}
+                  </h3>
+                  <p className="mt-2 max-w-[320px] text-[15px] leading-relaxed md:text-base lg:mx-auto">{leak.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="mt-10 text-center text-xs text-muted lg:mt-12">Example figures for illustration only.</p>
+
+        <Reveal className="mx-auto mt-16 max-w-3xl text-center md:mt-24">
+          <p
+            data-words=""
+            className="font-display text-[26px] leading-tight font-bold tracking-[-0.025em] text-ink-900 md:text-[36px]"
+          >
+            <Words text="Each one costs you margin. Together, they cost you" />{" "}
+            <span className="word relative text-leak-700" style={{ "--w": 9 } as CSSProperties}>
+              clients.
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 200 20"
+                preserveAspectRatio="none"
+                className="draw-line absolute -bottom-2 left-0 h-3 w-full"
+              >
+                <path d="M3 14C40 6 90 4 197 9" fill="none" stroke="#F97316" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+            </span>
+          </p>
+        </Reveal>
+      </div>
+    </section>
   );
 }

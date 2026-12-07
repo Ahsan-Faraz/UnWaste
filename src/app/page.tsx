@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header";
 import { RevealObserver } from "@/components/RevealObserver";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { StickyMobileCta } from "@/components/StickyMobileCta";
 import { AuditContents } from "@/components/sections/AuditContents";
 import { AuditForm } from "@/components/sections/AuditForm";
@@ -39,6 +40,7 @@ export default function Home() {
       <Footer />
       <StickyMobileCta />
       <RevealObserver />
+      <SmoothScroll />
     </>
   );
 }

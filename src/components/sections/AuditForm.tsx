@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, CircleCheck, LoaderCircle } from "lucide-react";
+import { CalendarClock, ChevronDown, CircleCheck, FileText, LoaderCircle, MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { isConfigured, siteConfig } from "@/config/site";
 import { trackLead } from "@/lib/analytics";
@@ -134,6 +134,47 @@ function SelectField({
   );
 }
 
+
+const nextSteps = [
+  { icon: MessageCircle, title: "We reply within 1 business day", text: "To book your audit call." },
+  { icon: CalendarClock, title: "A 20–30 minute call", text: "About how your agency runs. We don’t need logins to start." },
+  { icon: FileText, title: "Your leak report in 72 hours", text: "Yours to keep whether or not you work with us." },
+];
+
+/** Left panel: what happens after you submit. */
+function NextSteps() {
+  return (
+    <aside className="relative isolate overflow-hidden bg-ink-900 p-6 text-white sm:p-8 md:p-10">
+      <div
+        aria-hidden="true"
+        className="absolute -bottom-32 -left-20 -z-10 size-[420px] bg-[radial-gradient(closest-side,rgb(16_185_129/0.35),transparent)]"
+      />
+      <p className="text-[11px] font-semibold tracking-[0.08em] text-emerald-300 uppercase">What happens next</p>
+      <ol className="relative mt-6 space-y-6">
+        <span aria-hidden="true" className="absolute top-2 bottom-2 left-[19px] w-px bg-white/15" />
+        {nextSteps.map((s) => (
+          <li key={s.title} className="relative flex gap-4">
+            <span className="relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-ink-900 text-emerald-300 ring-1 ring-white/20">
+              <s.icon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <div>
+              <p className="font-semibold text-white">{s.title}</p>
+              <p className="mt-0.5 text-sm text-white/65">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <ul className="mt-8 flex flex-wrap gap-2 border-t border-white/10 pt-6 lg:mt-12">
+        {["Free", "No commitment", "No sales pitch"].map((t) => (
+          <li key={t} className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/80">
+            {t}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
+
 export function AuditForm() {
   const [fields, setFields] = useState<AuditFields>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -257,9 +298,11 @@ export function AuditForm() {
   );
 
   return (
-    <section id="audit-form" aria-labelledby="audit-form-heading" className="bg-soft py-16 md:py-24">
+    <section id="audit-form" aria-labelledby="audit-form-heading" className="relative bg-soft py-16 md:py-24">
       <Container>
-        <div className="mx-auto max-w-[640px] rounded-[24px] border border-line bg-white p-6 shadow-lift sm:p-8 md:p-10">
+        <div className="mx-auto grid max-w-[1080px] overflow-hidden rounded-[28px] border border-line bg-white shadow-window lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <NextSteps />
+          <div className="p-6 sm:p-8 md:p-10">
           {status === "success" && submitted ? (
             <div className="text-center" role="status">
               <CircleCheck className="mx-auto size-16 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
@@ -279,10 +322,10 @@ export function AuditForm() {
             </div>
           ) : (
             <>
-              <h2 id="audit-form-heading" className="text-center text-[26px] leading-tight font-bold md:text-[32px]">
+              <h2 id="audit-form-heading" className="text-[26px] leading-tight font-bold md:text-[32px]">
                 Request your free Revenue Leak Audit
               </h2>
-              <p className="mt-2 text-center text-sm text-muted">
+              <p className="mt-2 text-sm text-muted">
                 Fields marked <span className="text-coral-600">*</span> are required.
               </p>
 
@@ -384,6 +427,7 @@ export function AuditForm() {
               </form>
             </>
           )}
+          </div>
         </div>
       </Container>
     </section>

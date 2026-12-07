@@ -1,7 +1,7 @@
-import { Quote, UserRound } from "lucide-react";
+import { ArrowUpRight, Quote, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
-import { Container, H2, Placeholder, Reveal, Section } from "../ui";
+import { Placeholder, Reveal, SectionHeader } from "../ui";
 
 /*
  * Case studies: replace each [bracketed] value with real details.
@@ -33,44 +33,67 @@ const stats = [
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid gap-1 border-t border-line py-4 sm:grid-cols-[120px_1fr] sm:gap-4">
-      <dt className="text-xs font-semibold tracking-[0.06em] text-muted uppercase sm:pt-0.5">{label}</dt>
-      <dd className="text-[15px] text-ink-700">{children}</dd>
+    <div className="grid gap-1.5 border-t border-white/10 py-4 sm:grid-cols-[130px_1fr] sm:gap-4">
+      <dt className="text-[11px] font-semibold tracking-[0.08em] text-white/50 uppercase sm:pt-0.5">{label}</dt>
+      <dd className="text-[15px] text-white/80">{children}</dd>
     </div>
   );
 }
 
 export function Proof() {
   return (
-    <>
-      <Section labelledBy="proof-heading">
-        <Reveal className="text-center">
-          <H2 id="proof-heading">Built for agencies like yours</H2>
-        </Reveal>
+    <section aria-labelledby="proof-heading" className="relative isolate overflow-hidden bg-ink-900 py-20 md:py-28">
+      {/* Ambient light */}
+      <div
+        aria-hidden="true"
+        className="absolute -top-40 left-1/2 -z-10 h-[520px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(16_185_129/0.22),transparent)]"
+      />
 
-        <div className="mt-10 grid gap-5 md:mt-14 md:grid-cols-2 md:gap-6">
+      <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-6">
+        <SectionHeader eyebrow="Proof" title="Built for agencies like yours" titleId="proof-heading" tone="dark" />
+
+        {siteConfig.showStatsBar && (
+          <dl data-stagger="" className="mx-auto mt-12 grid max-w-[980px] grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 md:mt-14 md:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse items-center justify-center gap-1 bg-ink-900 px-4 py-6 text-center">
+                <dt className="text-xs text-white/55">{s.label}</dt>
+                <dd className="font-display text-lg leading-tight font-bold text-white tabular-nums md:text-xl">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-2 md:gap-6">
           {caseStudies.map((cs, i) => (
             <Reveal
               as="article"
               key={cs.title}
-              delay={i * 80}
-              className="flex flex-col rounded-[20px] border border-line bg-white p-6 shadow-soft md:p-8"
+              delay={i * 120}
+              className="group relative flex flex-col overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.04] p-6 transition-colors duration-500 hover:border-emerald-400/30 hover:bg-white/[0.06] md:p-8"
             >
-              <h3 className="text-[22px] font-bold">{cs.title}</h3>
-              <dl className="mt-5 flex-1">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-semibold tracking-[0.08em] text-emerald-300 uppercase">Case study</p>
+                  <h3 className="mt-1.5 text-2xl font-bold !text-white">{cs.title}</h3>
+                </div>
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/60 transition-[transform,color,border-color] duration-500 group-hover:rotate-45 group-hover:border-emerald-400/40 group-hover:text-emerald-300">
+                  <ArrowUpRight className="size-4" strokeWidth={2} aria-hidden="true" />
+                </span>
+              </div>
+              <dl className="mt-6 flex-1">
                 <Row label="Client">
-                  <Placeholder>{cs.client}</Placeholder>
+                  <Placeholder tone="dark">{cs.client}</Placeholder>
                 </Row>
                 <Row label="Problem">
-                  <Placeholder>{cs.problem}</Placeholder>
+                  <Placeholder tone="dark">{cs.problem}</Placeholder>
                 </Row>
                 <Row label="What we built">
-                  <Placeholder>{cs.built}</Placeholder>
+                  <Placeholder tone="dark">{cs.built}</Placeholder>
                 </Row>
               </dl>
-              <div className="mt-2 rounded-2xl bg-emerald-100/60 p-5 ring-1 ring-emerald-100 ring-inset">
-                <p className="text-xs font-semibold tracking-[0.06em] text-emerald-700 uppercase">Result</p>
-                <p className="mt-1.5 font-display text-2xl leading-tight font-bold tracking-[-0.02em] text-emerald-700 tabular-nums md:text-[28px]">
+              <div className="mt-2 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-400/5 p-5 ring-1 ring-emerald-400/20 ring-inset">
+                <p className="text-[11px] font-semibold tracking-[0.08em] text-emerald-300 uppercase">Result</p>
+                <p className="mt-1.5 font-display text-[26px] leading-tight font-bold tracking-[-0.02em] text-emerald-300 tabular-nums md:text-[30px]">
                   {cs.result}
                 </p>
               </div>
@@ -79,41 +102,24 @@ export function Proof() {
         </div>
 
         {siteConfig.showTestimonial && (
-          <Reveal className="mx-auto mt-12 max-w-3xl rounded-[24px] border border-line bg-soft p-8 text-center md:mt-16 md:p-10">
-            <Quote className="mx-auto size-8 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
-            <blockquote className="mt-4 font-display text-xl leading-snug font-semibold text-ink-900 md:text-2xl">
+          <Reveal className="mx-auto mt-12 max-w-3xl text-center md:mt-16">
+            <Quote className="mx-auto size-8 text-emerald-300" strokeWidth={1.5} aria-hidden="true" />
+            <blockquote className="mt-4 font-display text-2xl leading-snug font-semibold text-white md:text-3xl">
               &ldquo;[Real client quote]&rdquo;
             </blockquote>
             <div className="mt-6 flex items-center justify-center gap-3">
               {/* Avatar slot: swap for <Image src="..." width={44} height={44} alt="[Name]" /> */}
-              <span className="inline-flex size-11 items-center justify-center rounded-full bg-line text-muted">
+              <span className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-white/60">
                 <UserRound className="size-5" strokeWidth={1.5} aria-hidden="true" />
               </span>
               <p className="text-left text-sm">
-                <span className="block font-semibold text-ink-900">[Name]</span>
-                <span className="text-muted">[Title], [Company]</span>
+                <span className="block font-semibold text-white">[Name]</span>
+                <span className="text-white/60">[Title], [Company]</span>
               </p>
             </div>
           </Reveal>
         )}
-      </Section>
-
-      {siteConfig.showStatsBar && (
-        <section aria-label="NovaSphere at a glance" className="bg-ink-900 py-12 md:py-14">
-          <Container>
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-8 text-center md:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse items-center gap-1">
-                  <dt className="text-sm text-white/70">{s.label}</dt>
-                  <dd className="font-display text-lg leading-tight font-bold text-white tabular-nums sm:text-xl lg:text-2xl">
-                    {s.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Container>
-        </section>
-      )}
-    </>
+      </div>
+    </section>
   );
 }

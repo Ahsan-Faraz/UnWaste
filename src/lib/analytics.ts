@@ -10,7 +10,7 @@ declare global {
   }
 }
 
-export type CtaLocation = "hero" | "how_it_works" | "final_cta" | "header" | "sticky_mobile";
+export type CtaLocation = "hero" | "how_it_works" | "faq" | "final_cta" | "header" | "sticky_mobile";
 
 function gaEvent(name: string, params: GtagParams) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
