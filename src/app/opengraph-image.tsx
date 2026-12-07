@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/config/site";
 import { themes } from "@/config/themes";
@@ -6,8 +8,10 @@ export const alt = "Unwaste for Marketing: Your agency is leaking revenue. We'll
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
   const p = themes[siteConfig.theme];
+  const mark = await readFile(join(process.cwd(), "public/unwaste-mark.png"), "base64");
+  const logo = `data:image/png;base64,${mark}`;
   return new ImageResponse(
     (
       <div
@@ -23,15 +27,11 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <svg width="52" height="52" viewBox="0 0 32 32">
-            <path
-              d="M16 2.5c-.4 0-.8.2-1 .5C11.6 7.6 6 14.3 6 19.6 6 25.3 10.5 29.5 16 29.5s10-4.2 10-9.9C26 14.3 20.4 7.6 17 3c-.2-.3-.6-.5-1-.5Z"
-              fill={p.brand[400]}
-            />
-            <path d="m11.2 19.4 3.3 3.2 6.4-6.6" fill="none" stroke={p.night} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          <span style={{ fontSize: 36, fontWeight: 700, letterSpacing: -1 }}>Unwaste for Marketing</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- rendered by ImageResponse, not the browser */}
+          <img src={logo} width={63} height={72} alt="" />
+          <span style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1.5 }}>UnWaste</span>
+          <span style={{ fontSize: 30, color: "rgba(255,255,255,0.7)", marginLeft: 4, marginTop: 6 }}>for Marketing</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
