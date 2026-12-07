@@ -10,7 +10,7 @@ export const contentType = "image/png";
 
 export default async function OpengraphImage() {
   const p = themes[siteConfig.theme];
-  const mark = await readFile(join(process.cwd(), "public/unwaste-mark.png"), "base64");
+  const mark = await readFile(join(process.cwd(), "public/unwaste-logo-light.png"), "base64");
   const logo = `data:image/png;base64,${mark}`;
   return new ImageResponse(
     (
@@ -29,9 +29,8 @@ export default async function OpengraphImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- rendered by ImageResponse, not the browser */}
-          <img src={logo} width={63} height={72} alt="" />
-          <span style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1.5 }}>UnWaste</span>
-          <span style={{ fontSize: 30, color: "rgba(255,255,255,0.7)", marginLeft: 4, marginTop: 6 }}>for Marketing</span>
+          <img src={logo} width={236} height={56} alt="UnWaste" />
+          <span style={{ fontSize: 30, color: "rgba(255,255,255,0.7)", marginLeft: 6, marginTop: 10 }}>for Marketing</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>

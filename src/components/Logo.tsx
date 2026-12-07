@@ -2,9 +2,9 @@ import Image from "next/image";
 import { cn } from "./ui";
 
 /**
- * Brand logo. On light backgrounds it shows the full artwork; on dark ones the
- * deep-blue wordmark would be too faint, so it pairs the droplet mark with a
- * white wordmark instead.
+ * Brand logo. "light" is the original artwork (white letters) for dark
+ * backgrounds; "dark" swaps the letters to navy for light backgrounds. Both
+ * are rendered so the header can cross-fade between them as it changes.
  */
 export function Logo({
   tone = "dark",
@@ -15,31 +15,26 @@ export function Logo({
   idSuffix?: string;
   className?: string;
 }) {
+  const img = "h-8 w-auto transition-opacity duration-300";
   return (
-    <span className={cn("relative inline-flex h-9 items-center", className)}>
+    <span className={cn("relative inline-flex items-center", className)}>
       <Image
-        src="/unwaste-logo.png"
+        src="/unwaste-logo-dark.png"
         alt="UnWaste"
         width={720}
-        height={199}
+        height={171}
         loading="eager"
-        className={cn(
-          "h-9 w-auto transition-opacity duration-300",
-          tone === "light" && "opacity-0",
-        )}
+        className={cn(img, tone === "light" && "opacity-0")}
       />
-      <span
+      <Image
+        src="/unwaste-logo-light.png"
+        alt=""
         aria-hidden="true"
-        className={cn(
-          "absolute inset-y-0 left-0 inline-flex items-center gap-1.5 transition-opacity duration-300",
-          tone === "light" ? "opacity-100" : "pointer-events-none opacity-0",
-        )}
-      >
-        <Image src="/unwaste-mark.png" alt="" loading="eager" width={168} height={192} className="h-9 w-auto" />
-        <span className="font-display text-[21px] font-extrabold tracking-[-0.02em] text-white">
-          UnWaste
-        </span>
-      </span>
+        width={720}
+        height={171}
+        loading="eager"
+        className={cn(img, "absolute inset-0", tone === "dark" && "opacity-0")}
+      />
     </span>
   );
 }
