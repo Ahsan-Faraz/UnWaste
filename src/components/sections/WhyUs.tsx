@@ -10,8 +10,8 @@ const tools = ["Google Ads", "Meta", "HubSpot", "GoHighLevel", "Looker Studio"];
 function BuildVisual() {
   const nodes: Array<{ icon: LucideIcon; label: string; tone: string }> = [
     { icon: Zap, label: "Trigger: CPA spike", tone: "bg-leak-100 text-leak-700" },
-    { icon: Bot, label: "Agent: check campaign", tone: "bg-emerald-100 text-emerald-700" },
-    { icon: BellRing, label: "Action: alert your team", tone: "bg-emerald-700 text-white" },
+    { icon: Bot, label: "Agent: check campaign", tone: "bg-brand-100 text-brand-700" },
+    { icon: BellRing, label: "Action: alert your team", tone: "bg-brand-700 text-white" },
   ];
   return (
     <div aria-hidden="true" className="relative mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-0">
@@ -25,7 +25,7 @@ function BuildVisual() {
           </div>
           {i < nodes.length - 1 && (
             <svg viewBox="0 0 40 8" className="mx-1 hidden h-2 w-8 shrink-0 sm:block">
-              <line x1="0" y1="4" x2="40" y2="4" stroke="#10B981" strokeWidth="2" className="dash-flow" />
+              <line x1="0" y1="4" x2="40" y2="4" stroke="#8A2BA8" strokeWidth="2" className="dash-flow" />
             </svg>
           )}
         </div>
@@ -56,7 +56,7 @@ function HoursVisual() {
   return (
     <div aria-hidden="true" className="mt-6">
       <div className="relative h-10 overflow-hidden rounded-xl bg-soft ring-1 ring-line ring-inset">
-        <div className="absolute inset-y-0 left-[37.5%] w-[33.3%] bg-gradient-to-r from-emerald-500 to-teal-400" />
+        <div className="absolute inset-y-0 left-[37.5%] w-[33.3%] bg-gradient-to-r from-brand-500 to-accent-400" />
         {Array.from({ length: 23 }, (_, h) => (
           <span key={h} className="absolute inset-y-3 w-px bg-ink-900/10" style={{ left: `${((h + 1) / 24) * 100}%` }} />
         ))}
@@ -78,9 +78,9 @@ function HoursVisual() {
 function PricingVisual() {
   return (
     <div aria-hidden="true" className="mt-6 space-y-2.5">
-      <div className="flex items-center justify-between gap-3 rounded-xl bg-emerald-100/70 px-4 py-3 ring-1 ring-emerald-500/20 ring-inset">
+      <div className="flex items-center justify-between gap-3 rounded-xl bg-brand-100/70 px-4 py-3 ring-1 ring-brand-500/20 ring-inset">
         <span className="text-[13px] font-semibold text-ink-900">Revenue Leak Audit</span>
-        <span className="font-display text-lg font-bold text-emerald-700">Free</span>
+        <span className="font-display text-lg font-bold text-brand-700">Free</span>
       </div>
       <div className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-line px-4 py-3">
         <span className="text-[13px] font-medium text-muted">Build the fix</span>
@@ -131,7 +131,7 @@ export function WhyUs() {
             <li
               key={r.title}
               className={cn(
-                "group flex flex-col justify-between overflow-hidden rounded-[24px] border border-line bg-soft/60 p-6 transition-[border-color,box-shadow,background-color] duration-500 hover:border-emerald-500/25 hover:bg-white hover:shadow-lift md:p-7",
+                "group flex flex-col justify-between overflow-hidden rounded-[24px] border border-line bg-soft/60 p-6 transition-[border-color,box-shadow,background-color] duration-500 hover:border-brand-500/25 hover:bg-white hover:shadow-lift md:p-7",
                 r.className,
               )}
             >

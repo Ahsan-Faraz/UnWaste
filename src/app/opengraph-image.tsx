@@ -15,7 +15,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "linear-gradient(180deg, #0B1B2B 0%, #0F3B3A 45%, #10B981 100%)",
+          background: "linear-gradient(180deg, #170C1F 0%, #2A0F38 45%, #8A2BA8 100%)",
           color: "#FFFFFF",
           fontFamily: "sans-serif",
         }}
@@ -24,9 +24,9 @@ export default function OpengraphImage() {
           <svg width="52" height="52" viewBox="0 0 32 32">
             <path
               d="M16 2.5c-.4 0-.8.2-1 .5C11.6 7.6 6 14.3 6 19.6 6 25.3 10.5 29.5 16 29.5s10-4.2 10-9.9C26 14.3 20.4 7.6 17 3c-.2-.3-.6-.5-1-.5Z"
-              fill="#34D399"
+              fill="#A452C4"
             />
-            <path d="m11.2 19.4 3.3 3.2 6.4-6.6" fill="none" stroke="#0B1B2B" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="m11.2 19.4 3.3 3.2 6.4-6.6" fill="none" stroke="#170C1F" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <span style={{ fontSize: 36, fontWeight: 700, letterSpacing: -1 }}>Unwaste for Marketing</span>
         </div>

@@ -68,7 +68,7 @@ export function Problem() {
           <div aria-hidden="true" className="absolute inset-x-0 top-7 hidden items-center gap-3 lg:flex">
             <PipeEnd label="Revenue in" />
             <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-line">
-              <div className="pipe-fill absolute inset-0 origin-left rounded-full bg-[linear-gradient(90deg,#059669_0%,#10B981_35%,#6EE7B7_70%,#FDBA74_100%)] [clip-path:polygon(0_0,100%_30%,100%_70%,0_100%)]" />
+              <div className="pipe-fill absolute inset-0 origin-left rounded-full bg-[linear-gradient(90deg,#6A1B84_0%,#8A2BA8_35%,#C38BE0_70%,#FDBA74_100%)] [clip-path:polygon(0_0,100%_30%,100%_70%,0_100%)]" />
             </div>
             <PipeEnd label="Margin left" faded />
           </div>
@@ -76,7 +76,7 @@ export function Problem() {
           {/* Mobile/tablet: vertical pipe */}
           <div aria-hidden="true" className="absolute top-0 bottom-0 left-7 flex w-0 flex-col items-center lg:hidden">
             <div className="relative w-3 flex-1 overflow-hidden rounded-full bg-line">
-              <div className="pipe-fill absolute inset-0 origin-top rounded-full bg-[linear-gradient(180deg,#059669_0%,#10B981_35%,#6EE7B7_70%,#FDBA74_100%)]" />
+              <div className="pipe-fill absolute inset-0 origin-top rounded-full bg-[linear-gradient(180deg,#6A1B84_0%,#8A2BA8_35%,#C38BE0_70%,#FDBA74_100%)]" />
             </div>
           </div>
 

@@ -73,7 +73,7 @@ export function CalendlyEmbed({ name, email }: { name: string; email: string }) 
   if (failed) {
     return (
       <p className="mt-8 text-sm">
-        <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 underline underline-offset-2">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-700 underline underline-offset-2">
           Open the booking calendar
         </a>
       </p>

@@ -17,11 +17,17 @@ export function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[linear-gradient(180deg,#07131D_0%,#0A1C27_45%,#0D3536_100%)]"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[linear-gradient(180deg,var(--night-deep)_0%,var(--night)_45%,var(--night-tint)_100%)]"
     >
+      {/* Theme light in the sky (only visible in the NovaSphere theme) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[-20%] left-1/2 -z-10 aspect-square w-[min(1100px,150vw)] -translate-x-1/2 bg-[radial-gradient(closest-side,var(--sky-glow),transparent)]"
+      />
+
       <Container className="relative flex flex-col items-center pt-[clamp(5.25rem,13svh,8.5rem)] text-center">
         <p
-          className="hero-in text-[11px] font-semibold tracking-[0.2em] text-emerald-300/90 uppercase sm:text-xs"
+          className="hero-in text-[11px] font-semibold tracking-[0.2em] text-brand-300/90 uppercase sm:text-xs"
           style={d(0)}
         >
           For performance &amp; paid media agencies
@@ -33,7 +39,7 @@ export function Hero() {
           style={d(80)}
         >
           Your agency is{" "}
-          <span className="pr-[0.04em] font-serif text-[1.08em] font-normal tracking-[-0.01em] text-emerald-300 italic">
+          <span className="pr-[0.04em] font-serif text-[1.08em] font-normal tracking-[-0.01em] text-brand-300 italic">
             leaking revenue.
           </span>
           <br className="hidden sm:block" /> We&rsquo;ll show you where.
@@ -70,13 +76,13 @@ export function Hero() {
       {/* The stage: horizon, still water, the droplet and its reflection */}
       <div aria-hidden="true" className="pointer-events-none relative min-h-[clamp(140px,27svh,420px)] flex-1 [@media(max-height:640px)]:min-h-[120px]">
         {/* Light rising from the horizon behind the droplet */}
-        <div className="absolute bottom-[44%] left-1/2 aspect-[2/1] w-[min(1000px,160vw)] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(52_211_153/0.32),transparent)]" />
+        <div className="absolute bottom-[44%] left-1/2 aspect-[2/1] w-[min(1000px,160vw)] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(164_82_196/0.32),transparent)]" />
 
         {/* Water: bright at the horizon, fading to the page below */}
-        <div className="absolute inset-x-0 bottom-0 h-[44%] bg-[linear-gradient(180deg,#0F5C4A_0%,#129C72_16%,#34D399_36%,#A7F0D2_64%,#ECFDF5_86%,#FFFFFF_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[44%] bg-[linear-gradient(180deg,#3A0F4C_0%,#6A1B84_16%,#A452C4_36%,#DDBDF0_64%,#FAF5FC_86%,#FFFFFF_100%)]" />
         {/* Haze where sea meets sky */}
-        <div className="absolute inset-x-0 bottom-[44%] h-[18%] bg-[linear-gradient(180deg,transparent,rgb(16_185_129/0.18))]" />
-        <div className="absolute inset-x-0 bottom-[44%] h-px bg-gradient-to-r from-transparent via-emerald-200/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-[44%] h-[18%] bg-[linear-gradient(180deg,transparent,rgb(138_43_168/0.18))]" />
+        <div className="absolute inset-x-0 bottom-[44%] h-px bg-gradient-to-r from-transparent via-brand-200/70 to-transparent" />
 
         {/* Rings spreading slowly from where the droplet rests */}
         {[0, 2.5, 5].map((s) => (

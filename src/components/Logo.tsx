@@ -17,8 +17,8 @@ export function Logo({
       <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden="true">
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2DD4BF" />
-            <stop offset="1" stopColor="#059669" />
+            <stop offset="0" stopColor="#E0A3F5" />
+            <stop offset="1" stopColor="#6A1B84" />
           </linearGradient>
         </defs>
         <path

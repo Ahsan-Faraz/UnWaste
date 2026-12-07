@@ -18,9 +18,9 @@ const leaks = [
 
 function Tick({ i }: { i: number }) {
   return (
-    <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-emerald-100">
+    <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-100">
       <svg viewBox="0 0 24 24" className="tick size-4" style={{ "--i": i } as CSSProperties} aria-hidden="true">
-        <path d="m6 12.5 4 4 8-9" fill="none" stroke="#047857" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="m6 12.5 4 4 8-9" fill="none" stroke="#4E0C62" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </span>
   );
@@ -35,12 +35,12 @@ function ReportPreview() {
 
       <div className="relative overflow-hidden rounded-[24px] border border-line bg-white p-5 shadow-window transition-transform duration-500 hover:-translate-y-1 sm:p-6">
         {/* Scanning beam */}
-        <div className="scan-line pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-emerald-400/20 to-transparent opacity-0">
-          <div className="absolute inset-x-0 bottom-1/2 h-px bg-emerald-500/60" />
+        <div className="scan-line pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-transparent via-brand-400/20 to-transparent opacity-0">
+          <div className="absolute inset-x-0 bottom-1/2 h-px bg-brand-500/60" />
         </div>
 
         <div className="flex items-center gap-3 border-b border-line pb-4">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-700">
             <FileText className="size-5" strokeWidth={1.5} />
           </span>
           <div className="min-w-0 flex-1">
@@ -58,7 +58,7 @@ function ReportPreview() {
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="rounded-full bg-leak-100 px-2 py-0.5 text-[11px] font-semibold text-leak-800">Leak</span>
                 {leak.quickWin && (
-                  <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Quick win</span>
+                  <span className="rounded-full bg-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700">Quick win</span>
                 )}
               </div>
               <div className="mt-2 flex items-center justify-between gap-3">

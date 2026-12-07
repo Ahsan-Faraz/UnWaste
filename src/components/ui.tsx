@@ -46,11 +46,11 @@ export function Eyebrow({
     <span
       className={cn(
         "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-[0.08em] whitespace-nowrap uppercase min-[400px]:px-3.5 min-[400px]:text-[12px]",
-        tone === "light" ? "bg-emerald-100 text-emerald-700" : "bg-white/10 text-emerald-200 ring-1 ring-white/15 ring-inset",
+        tone === "light" ? "bg-brand-100 text-brand-700" : "bg-white/10 text-brand-200 ring-1 ring-white/15 ring-inset",
         className,
       )}
     >
-      <span aria-hidden="true" className={cn("size-1.5 rounded-full", tone === "light" ? "bg-emerald-600" : "bg-emerald-300")} />
+      <span aria-hidden="true" className={cn("size-1.5 rounded-full", tone === "light" ? "bg-brand-600" : "bg-brand-300")} />
       {children}
     </span>
   );
@@ -133,14 +133,14 @@ export function SectionHeader({
 }
 
 const iconTones = {
-  emerald: "bg-emerald-100 text-emerald-700",
+  brand: "bg-brand-100 text-brand-700",
   leak: "bg-leak-100 text-leak-700",
-  dark: "bg-white/10 text-emerald-300 ring-1 ring-white/15 ring-inset",
+  dark: "bg-white/10 text-brand-300 ring-1 ring-white/15 ring-inset",
 } as const;
 
 export function IconTile({
   icon: Icon,
-  tone = "emerald",
+  tone = "brand",
   className,
 }: {
   icon: LucideIcon;
@@ -209,9 +209,9 @@ export function MockWindow({
     <div className={cn("overflow-hidden rounded-[20px] border border-line bg-white shadow-window", className)}>
       <div className="flex items-center gap-3 border-b border-line bg-soft/80 px-4 py-3">
         <span aria-hidden="true" className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#FF5F57]" />
-          <span className="size-2.5 rounded-full bg-[#FEBC2E]" />
-          <span className="size-2.5 rounded-full bg-[#28C840]" />
+          <span className="size-2.5 rounded-full bg-[#D9CCE2]" />
+          <span className="size-2.5 rounded-full bg-[#D9CCE2]" />
+          <span className="size-2.5 rounded-full bg-[#D9CCE2]" />
         </span>
         <span className="truncate text-xs font-medium text-muted">{title}</span>
       </div>

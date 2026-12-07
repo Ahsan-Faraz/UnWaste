@@ -11,7 +11,7 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-const linkClass = "text-ink-700 underline-offset-4 transition-colors hover:text-emerald-700 hover:underline";
+const linkClass = "text-ink-700 underline-offset-4 transition-colors hover:text-brand-700 hover:underline";
 
 export async function Footer() {
   const year = await currentYear();
@@ -26,7 +26,7 @@ export async function Footer() {
             <Logo idSuffix="footer" />
             <p className="mt-4 text-[15px] text-body">
               Unwaste for Marketing is a service by {siteConfig.company} (
-              <a href={siteConfig.companyUrl} className="text-ink-700 underline underline-offset-4 hover:text-emerald-700" target="_blank" rel="noopener">
+              <a href={siteConfig.companyUrl} className="font-medium text-brand-700 underline underline-offset-4 hover:text-brand-700" target="_blank" rel="noopener">
                 {siteConfig.companyDomain}
               </a>
               )
@@ -72,7 +72,7 @@ export async function Footer() {
       {/* Giant see-through wordmark */}
       <div aria-hidden="true" className="pointer-events-none mt-10 select-none md:mt-8">
         <p
-          className="-mb-[0.08em] text-center font-display text-[22vw] leading-[0.85] font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(4_120_87/0.22)] [background-clip:text] [-webkit-background-clip:text] bg-[linear-gradient(180deg,rgb(16_185_129/0.30)_0%,rgb(16_185_129/0.04)_80%)] min-[1440px]:text-[320px]"
+          className="-mb-[0.08em] text-center font-display text-[22vw] leading-[0.85] font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(78_12_98/0.22)] [background-clip:text] [-webkit-background-clip:text] bg-[linear-gradient(180deg,rgb(138_43_168/0.30)_0%,rgb(138_43_168/0.04)_80%)] min-[1440px]:text-[320px]"
         >
           Unwaste
         </p>

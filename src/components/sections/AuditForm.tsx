@@ -36,7 +36,7 @@ const EMPTY: AuditFields = {
 };
 
 const inputBase =
-  "block w-full rounded-xl border bg-white px-4 text-base text-ink-900 placeholder:text-muted/80 transition-[border-color,box-shadow] duration-150 outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/20";
+  "block w-full rounded-xl border bg-white px-4 text-base text-ink-900 placeholder:text-muted/80 transition-[border-color,box-shadow] duration-150 outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-500/20";
 
 function Field({
   id,
@@ -144,17 +144,17 @@ const nextSteps = [
 /** Left panel: what happens after you submit. */
 function NextSteps() {
   return (
-    <aside className="relative isolate overflow-hidden bg-ink-900 p-6 text-white sm:p-8 md:p-10">
+    <aside className="relative isolate overflow-hidden bg-night p-6 text-white sm:p-8 md:p-10">
       <div
         aria-hidden="true"
-        className="absolute -bottom-32 -left-20 -z-10 size-[420px] bg-[radial-gradient(closest-side,rgb(16_185_129/0.35),transparent)]"
+        className="absolute -bottom-32 -left-20 -z-10 size-[420px] bg-[radial-gradient(closest-side,rgb(138_43_168/0.35),transparent)]"
       />
-      <p className="text-[11px] font-semibold tracking-[0.08em] text-emerald-300 uppercase">What happens next</p>
+      <p className="text-[11px] font-semibold tracking-[0.08em] text-brand-300 uppercase">What happens next</p>
       <ol className="relative mt-6 space-y-6">
         <span aria-hidden="true" className="absolute top-2 bottom-2 left-[19px] w-px bg-white/15" />
         {nextSteps.map((s) => (
           <li key={s.title} className="relative flex gap-4">
-            <span className="relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-ink-900 text-emerald-300 ring-1 ring-white/20">
+            <span className="relative z-10 inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-ink-900 text-brand-300 ring-1 ring-white/20">
               <s.icon className="size-[18px]" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <div>
@@ -305,7 +305,7 @@ export function AuditForm() {
           <div className="p-6 sm:p-8 md:p-10">
           {status === "success" && submitted ? (
             <div className="text-center" role="status">
-              <CircleCheck className="mx-auto size-16 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
+              <CircleCheck className="mx-auto size-16 text-brand-600" strokeWidth={1.5} aria-hidden="true" />
               <h2
                 id="audit-form-heading"
                 ref={thanksRef}
@@ -393,7 +393,7 @@ export function AuditForm() {
                       <>
                         , or email us at{" "}
                         <a
-                          className="font-semibold text-emerald-700 underline underline-offset-2"
+                          className="font-semibold text-brand-700 underline underline-offset-2"
                           href={`mailto:${siteConfig.contactEmail}?subject=${encodeURIComponent("Revenue Leak Audit request")}`}
                         >
                           {siteConfig.contactEmail}
@@ -410,7 +410,7 @@ export function AuditForm() {
                   type="submit"
                   disabled={status === "submitting"}
                   aria-busy={status === "submitting"}
-                  className="mt-7 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-emerald-700 text-base font-semibold text-white transition-[background-color,box-shadow] duration-200 hover:bg-[#03694c] hover:shadow-[0_0_0_4px_rgb(16_185_129/0.18),0_10px_28px_-6px_rgb(16_185_129/0.55)] disabled:cursor-wait disabled:opacity-80"
+                  className="mt-7 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-700 text-base font-semibold text-white transition-[background-color,box-shadow] duration-200 hover:bg-[#3e0950] hover:shadow-[0_0_0_4px_rgb(138_43_168/0.18),0_10px_28px_-6px_rgb(138_43_168/0.55)] disabled:cursor-wait disabled:opacity-80"
                 >
                   {status === "submitting" ? (
                     <>

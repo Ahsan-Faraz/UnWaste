@@ -45,7 +45,7 @@ function WatchdogMock() {
             style={d(i * 90)}
           >
             <span className="flex items-center gap-2 font-medium text-ink-700">
-              <span className={cn("size-2 rounded-full", r.ok ? "bg-emerald-500" : "bg-leak-500")} />
+              <span className={cn("size-2 rounded-full", r.ok ? "bg-brand-500" : "bg-leak-500")} />
               {r.name}
             </span>
             <span className="text-right text-ink-700 tabular-nums">{r.spend}</span>
@@ -61,7 +61,7 @@ function WatchdogMock() {
           Campaign <span className="font-semibold">&lsquo;Spring Promo&rsquo;</span> CPA up 64%, pause recommended
         </p>
         <div className="flex gap-2">
-          <span className="rounded-full bg-emerald-700 px-3.5 py-1.5 text-xs font-semibold text-white">Pause</span>
+          <span className="rounded-full bg-brand-700 px-3.5 py-1.5 text-xs font-semibold text-white">Pause</span>
           <span className="rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-ink-700">Review</span>
         </div>
       </div>
@@ -84,15 +84,15 @@ function LeadRescueMock() {
           <span
             className={cn(
               "relative z-10 inline-flex size-9 shrink-0 items-center justify-center rounded-full ring-4 ring-white",
-              e.done ? "bg-emerald-600 text-white" : "bg-emerald-100 text-emerald-700",
+              e.done ? "bg-brand-600 text-white" : "bg-brand-100 text-brand-700",
             )}
           >
             <e.icon className="size-4" strokeWidth={2} />
           </span>
-          <div className={cn("min-w-0 flex-1 rounded-xl border px-3.5 py-2.5", e.done ? "border-emerald-500/30 bg-emerald-100/50" : "border-line bg-white")}>
+          <div className={cn("min-w-0 flex-1 rounded-xl border px-3.5 py-2.5", e.done ? "border-brand-500/30 bg-brand-100/50" : "border-line bg-white")}>
             <p className="flex items-center gap-1.5 text-[13px] font-semibold text-ink-900">
               {e.title}
-              {e.done && <Check className="size-3.5 text-emerald-700" strokeWidth={3} />}
+              {e.done && <Check className="size-3.5 text-brand-700" strokeWidth={3} />}
             </p>
             <p className="text-xs text-muted">{e.meta}</p>
           </div>
@@ -115,7 +115,7 @@ function ReportingMock() {
           <div key={k.label} className="mock-rise rounded-xl border border-line bg-soft px-3 py-2.5" style={d(i * 90)}>
             <p className="truncate text-[10px] font-semibold tracking-wide text-muted uppercase sm:text-[11px]">{k.label}</p>
             <p className="mt-0.5 font-display text-lg font-bold text-ink-900 tabular-nums sm:text-xl">{k.value}</p>
-            <p className="text-[11px] font-semibold text-emerald-700 tabular-nums">{k.delta}</p>
+            <p className="text-[11px] font-semibold text-brand-700 tabular-nums">{k.delta}</p>
           </div>
         ))}
       </div>
@@ -123,8 +123,8 @@ function ReportingMock() {
         <svg viewBox="0 0 320 110" className="h-28 w-full sm:h-32" preserveAspectRatio="none">
           <defs>
             <linearGradient id="showcase-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#10B981" stopOpacity="0.25" />
-              <stop offset="1" stopColor="#10B981" stopOpacity="0" />
+              <stop offset="0" stopColor="#8A2BA8" stopOpacity="0.25" />
+              <stop offset="1" stopColor="#8A2BA8" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[28, 56, 84].map((y) => (
@@ -136,14 +136,14 @@ function ReportingMock() {
             style={d(200)}
             d="M0 92 L40 84 L80 88 L120 66 L160 70 L200 48 L240 52 L280 30 L320 22"
             fill="none"
-            stroke="#059669"
+            stroke="#6A1B84"
             strokeWidth="2.5"
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
           />
         </svg>
       </div>
-      <div className="mock-pop mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-700" style={d(1300)}>
+      <div className="mock-pop mt-3 inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-semibold text-brand-700" style={d(1300)}>
         <Check className="size-3.5" strokeWidth={3} />
         Weekly report sent to client
       </div>
@@ -158,12 +158,12 @@ function OpsMock() {
       {tasks.map((t, i) => (
         <li key={t} className="mock-rise flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-3.5 py-3" style={d(i * 220)}>
           <span className="flex min-w-0 items-center gap-3">
-            <span className="mock-pop inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-emerald-600 text-white" style={d(i * 220 + 260)}>
+            <span className="mock-pop inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-brand-600 text-white" style={d(i * 220 + 260)}>
               <Check className="size-3.5" strokeWidth={3} />
             </span>
             <span className="truncate text-[13px] font-medium text-ink-700">{t}</span>
           </span>
-          <span className="shrink-0 rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">AI · done</span>
+          <span className="shrink-0 rounded-md bg-brand-100 px-2 py-0.5 text-[10px] font-bold text-brand-700">AI · done</span>
         </li>
       ))}
       <li className="mock-rise pt-1 text-center text-xs text-muted" style={d(1000)}>
@@ -272,7 +272,7 @@ export function SolutionShowcase() {
                   <span
                     className={cn(
                       "inline-flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 lg:size-10",
-                      selected ? "bg-emerald-700 text-white" : "bg-emerald-100 text-emerald-700",
+                      selected ? "bg-brand-700 text-white" : "bg-brand-100 text-brand-700",
                     )}
                   >
                     <item.icon className="size-[18px] lg:size-5" strokeWidth={1.75} aria-hidden="true" />
@@ -291,7 +291,7 @@ export function SolutionShowcase() {
                   <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-line">
                     <span
                       key={active}
-                      className="tab-progress block h-full bg-emerald-500"
+                      className="tab-progress block h-full bg-brand-500"
                       style={{ "--dur": `${DURATION_MS}ms`, animationPlayState: running ? "running" : "paused" } as CSSProperties}
                       onAnimationEnd={() => setActive((a) => (a + 1) % items.length)}
                     />

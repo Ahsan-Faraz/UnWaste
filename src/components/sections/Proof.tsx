@@ -42,11 +42,15 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 export function Proof() {
   return (
-    <section aria-labelledby="proof-heading" className="relative isolate overflow-hidden bg-ink-900 py-20 md:py-28">
-      {/* Ambient light */}
+    <section aria-labelledby="proof-heading" className="relative isolate overflow-hidden bg-night py-20 md:py-28">
+      {/* Ambient light (plus theme light in the NovaSphere theme) */}
       <div
         aria-hidden="true"
-        className="absolute -top-40 left-1/2 -z-10 h-[520px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(16_185_129/0.22),transparent)]"
+        className="absolute -right-40 -bottom-40 -z-10 size-[700px] bg-[radial-gradient(closest-side,var(--sky-glow),transparent)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -top-40 left-1/2 -z-10 h-[520px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(138_43_168/0.22),transparent)]"
       />
 
       <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-6">
@@ -55,7 +59,7 @@ export function Proof() {
         {siteConfig.showStatsBar && (
           <dl data-stagger="" className="mx-auto mt-12 grid max-w-[980px] grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10 md:mt-14 md:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse items-center justify-center gap-1 bg-ink-900 px-4 py-6 text-center">
+              <div key={s.label} className="flex flex-col-reverse items-center justify-center gap-1 bg-night px-4 py-6 text-center">
                 <dt className="text-xs text-white/55">{s.label}</dt>
                 <dd className="font-display text-lg leading-tight font-bold text-white tabular-nums md:text-xl">{s.value}</dd>
               </div>
@@ -69,14 +73,14 @@ export function Proof() {
               as="article"
               key={cs.title}
               delay={i * 120}
-              className="group relative flex flex-col overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.04] p-6 transition-colors duration-500 hover:border-emerald-400/30 hover:bg-white/[0.06] md:p-8"
+              className="group relative flex flex-col overflow-hidden rounded-[24px] border border-white/10 bg-white/[0.04] p-6 transition-colors duration-500 hover:border-brand-400/30 hover:bg-white/[0.06] md:p-8"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-semibold tracking-[0.08em] text-emerald-300 uppercase">Case study</p>
+                  <p className="text-[11px] font-semibold tracking-[0.08em] text-brand-300 uppercase">Case study</p>
                   <h3 className="mt-1.5 text-2xl font-bold !text-white">{cs.title}</h3>
                 </div>
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/60 transition-[transform,color,border-color] duration-500 group-hover:rotate-45 group-hover:border-emerald-400/40 group-hover:text-emerald-300">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/60 transition-[transform,color,border-color] duration-500 group-hover:rotate-45 group-hover:border-brand-400/40 group-hover:text-brand-300">
                   <ArrowUpRight className="size-4" strokeWidth={2} aria-hidden="true" />
                 </span>
               </div>
@@ -91,9 +95,9 @@ export function Proof() {
                   <Placeholder tone="dark">{cs.built}</Placeholder>
                 </Row>
               </dl>
-              <div className="mt-2 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-400/5 p-5 ring-1 ring-emerald-400/20 ring-inset">
-                <p className="text-[11px] font-semibold tracking-[0.08em] text-emerald-300 uppercase">Result</p>
-                <p className="mt-1.5 font-display text-[26px] leading-tight font-bold tracking-[-0.02em] text-emerald-300 tabular-nums md:text-[30px]">
+              <div className="mt-2 rounded-2xl bg-gradient-to-br from-brand-500/20 to-accent-400/5 p-5 ring-1 ring-brand-400/20 ring-inset">
+                <p className="text-[11px] font-semibold tracking-[0.08em] text-brand-300 uppercase">Result</p>
+                <p className="mt-1.5 font-display text-[26px] leading-tight font-bold tracking-[-0.02em] text-brand-300 tabular-nums md:text-[30px]">
                   {cs.result}
                 </p>
               </div>
@@ -103,7 +107,7 @@ export function Proof() {
 
         {siteConfig.showTestimonial && (
           <Reveal className="mx-auto mt-12 max-w-3xl text-center md:mt-16">
-            <Quote className="mx-auto size-8 text-emerald-300" strokeWidth={1.5} aria-hidden="true" />
+            <Quote className="mx-auto size-8 text-brand-300" strokeWidth={1.5} aria-hidden="true" />
             <blockquote className="mt-4 font-display text-2xl leading-snug font-semibold text-white md:text-3xl">
               &ldquo;[Real client quote]&rdquo;
             </blockquote>

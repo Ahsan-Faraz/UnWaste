@@ -8,12 +8,12 @@ export function FinalCta() {
       <Container>
         <Reveal
           variant="scale"
-          className="relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(160deg,#0B1B2B_0%,#0C2F33_45%,#0E5A49_100%)] px-6 pt-16 pb-36 text-center md:px-12 md:pt-24 md:pb-44"
+          className="relative isolate overflow-hidden rounded-[32px] bg-[linear-gradient(160deg,var(--night)_0%,var(--night-tint)_45%,#5A1673_100%)] px-6 pt-16 pb-36 text-center md:px-12 md:pt-24 md:pb-44"
         >
           {/* Slow aurora light (transform-only animation) */}
           <div
             aria-hidden="true"
-            className="aurora absolute -top-1/2 left-1/4 -z-10 h-[140%] w-[70%] bg-[radial-gradient(closest-side,rgb(52_211_153/0.35),transparent)]"
+            className="aurora absolute -top-1/2 left-1/4 -z-10 h-[140%] w-[70%] bg-[radial-gradient(closest-side,rgb(164_82_196/0.35),transparent)]"
           />
 
           <h2
@@ -22,7 +22,7 @@ export function FinalCta() {
             className="mx-auto max-w-[14ch] text-[34px] leading-[1.05] font-bold tracking-[-0.035em] !text-white sm:text-5xl md:text-[60px]"
           >
             <Words text="Stop the leaks." />{" "}
-            <span className="bg-gradient-to-r from-emerald-200 to-teal-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-200 to-accent-400 bg-clip-text text-transparent">
               <Words text="Keep the revenue." offset={3} />
             </span>
           </h2>
@@ -41,9 +41,9 @@ export function FinalCta() {
             preserveAspectRatio="none"
             className="absolute inset-x-0 bottom-0 -z-10 h-24 w-full md:h-32"
           >
-            <path d="M0 50C200 20 400 10 600 22s400 34 600 14v104H0Z" fill="#34D399" fillOpacity="0.25" />
-            <path d="M0 78c240-24 460-28 680-12s380 16 520 2v72H0Z" fill="#34D399" fillOpacity="0.45" />
-            <path d="M0 104c280-14 560-16 820-6s280 10 380 4v38H0Z" fill="#10B981" fillOpacity="0.8" />
+            <path d="M0 50C200 20 400 10 600 22s400 34 600 14v104H0Z" fill="#A452C4" fillOpacity="0.25" />
+            <path d="M0 78c240-24 460-28 680-12s380 16 520 2v72H0Z" fill="#A452C4" fillOpacity="0.45" />
+            <path d="M0 104c280-14 560-16 820-6s280 10 380 4v38H0Z" fill="#8A2BA8" fillOpacity="0.8" />
           </svg>
         </Reveal>
       </Container>

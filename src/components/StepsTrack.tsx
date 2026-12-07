@@ -70,7 +70,7 @@ export function StepsTrack() {
     >
       {/* Track: vertical on mobile, horizontal on desktop */}
       <span aria-hidden="true" className="absolute top-2 bottom-2 left-[27px] w-0.5 rounded-full bg-line lg:top-[27px] lg:right-[16.66%] lg:bottom-auto lg:left-[16.66%] lg:h-0.5 lg:w-auto">
-        <span className="absolute inset-0 origin-top scale-y-[var(--p)] rounded-full bg-gradient-to-b from-emerald-500 to-teal-400 lg:origin-left lg:scale-x-[var(--p)] lg:scale-y-100 lg:bg-gradient-to-r" />
+        <span className="absolute inset-0 origin-top scale-y-[var(--p)] rounded-full bg-gradient-to-b from-brand-500 to-accent-400 lg:origin-left lg:scale-x-[var(--p)] lg:scale-y-100 lg:bg-gradient-to-r" />
       </span>
 
       {steps.map((step, i) => {
@@ -81,7 +81,7 @@ export function StepsTrack() {
               className={cn(
                 "relative z-10 inline-flex size-14 items-center justify-center rounded-2xl ring-8 ring-white transition-[background-color,color,box-shadow,transform] duration-500",
                 lit
-                  ? "scale-100 bg-emerald-700 text-white shadow-[0_10px_24px_-8px_rgb(5_150_105/0.6)]"
+                  ? "scale-100 bg-brand-700 text-white shadow-[0_10px_24px_-8px_rgb(106_27_132/0.6)]"
                   : "scale-90 bg-soft text-muted",
               )}
             >
@@ -93,7 +93,7 @@ export function StepsTrack() {
                   aria-hidden="true"
                   className={cn(
                     "font-display text-[56px] leading-none font-bold tracking-[-0.04em] transition-colors duration-700 lg:text-[88px]",
-                    lit ? "text-emerald-600" : "text-transparent",
+                    lit ? "text-brand-600" : "text-transparent",
                   )}
                   style={{ WebkitTextStroke: lit ? "0px transparent" : "1.5px #D0D5DD" }}
                 >
@@ -102,7 +102,7 @@ export function StepsTrack() {
                 <span
                   className={cn(
                     "rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide whitespace-nowrap uppercase transition-colors duration-500",
-                    lit ? "bg-emerald-100 text-emerald-700" : "bg-soft text-muted",
+                    lit ? "bg-brand-100 text-brand-700" : "bg-soft text-muted",
                   )}
                 >
                   {step.when}
