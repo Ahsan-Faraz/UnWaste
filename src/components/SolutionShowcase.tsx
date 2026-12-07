@@ -61,7 +61,7 @@ function WatchdogMock() {
           Campaign <span className="font-semibold">&lsquo;Spring Promo&rsquo;</span> CPA up 64%, pause recommended
         </p>
         <div className="flex gap-2">
-          <span className="rounded-full bg-brand-700 px-3.5 py-1.5 text-xs font-semibold text-white">Pause</span>
+          <span className="rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-on-primary">Pause</span>
           <span className="rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold text-ink-700">Review</span>
         </div>
       </div>
@@ -84,7 +84,7 @@ function LeadRescueMock() {
           <span
             className={cn(
               "relative z-10 inline-flex size-9 shrink-0 items-center justify-center rounded-full ring-4 ring-white",
-              e.done ? "bg-brand-600 text-white" : "bg-brand-100 text-brand-700",
+              e.done ? "bg-primary text-on-primary" : "bg-brand-100 text-brand-700",
             )}
           >
             <e.icon className="size-4" strokeWidth={2} />
@@ -123,20 +123,19 @@ function ReportingMock() {
         <svg viewBox="0 0 320 110" className="h-28 w-full sm:h-32" preserveAspectRatio="none">
           <defs>
             <linearGradient id="showcase-area" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#8A2BA8" stopOpacity="0.25" />
-              <stop offset="1" stopColor="#8A2BA8" stopOpacity="0" />
+              <stop offset="0" style={{ stopColor: "var(--brand-500)" }} stopOpacity="0.25" />
+              <stop offset="1" style={{ stopColor: "var(--brand-500)" }} stopOpacity="0" />
             </linearGradient>
           </defs>
           {[28, 56, 84].map((y) => (
-            <line key={y} x1="0" x2="320" y1={y} y2={y} stroke="#E4E7EC" strokeDasharray="3 4" />
+            <line key={y} x1="0" x2="320" y1={y} y2={y} style={{ stroke: "var(--border)" }} strokeDasharray="3 4" />
           ))}
           <path className="mock-rise" style={d(500)} d="M0 92 L40 84 L80 88 L120 66 L160 70 L200 48 L240 52 L280 30 L320 22 V110 H0Z" fill="url(#showcase-area)" />
           <path
             className="mock-draw"
-            style={d(200)}
+            style={{ ...d(200), stroke: "var(--brand-600)" }}
             d="M0 92 L40 84 L80 88 L120 66 L160 70 L200 48 L240 52 L280 30 L320 22"
             fill="none"
-            stroke="#6A1B84"
             strokeWidth="2.5"
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
@@ -158,7 +157,7 @@ function OpsMock() {
       {tasks.map((t, i) => (
         <li key={t} className="mock-rise flex items-center justify-between gap-3 rounded-xl border border-line bg-white px-3.5 py-3" style={d(i * 220)}>
           <span className="flex min-w-0 items-center gap-3">
-            <span className="mock-pop inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-brand-600 text-white" style={d(i * 220 + 260)}>
+            <span className="mock-pop inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary" style={d(i * 220 + 260)}>
               <Check className="size-3.5" strokeWidth={3} />
             </span>
             <span className="truncate text-[13px] font-medium text-ink-700">{t}</span>
@@ -272,7 +271,7 @@ export function SolutionShowcase() {
                   <span
                     className={cn(
                       "inline-flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-300 lg:size-10",
-                      selected ? "bg-brand-700 text-white" : "bg-brand-100 text-brand-700",
+                      selected ? "bg-primary text-on-primary" : "bg-brand-100 text-brand-700",
                     )}
                   >
                     <item.icon className="size-[18px] lg:size-5" strokeWidth={1.75} aria-hidden="true" />

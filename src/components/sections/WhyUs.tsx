@@ -11,7 +11,7 @@ function BuildVisual() {
   const nodes: Array<{ icon: LucideIcon; label: string; tone: string }> = [
     { icon: Zap, label: "Trigger: CPA spike", tone: "bg-leak-100 text-leak-700" },
     { icon: Bot, label: "Agent: check campaign", tone: "bg-brand-100 text-brand-700" },
-    { icon: BellRing, label: "Action: alert your team", tone: "bg-brand-700 text-white" },
+    { icon: BellRing, label: "Action: alert your team", tone: "bg-primary text-on-primary" },
   ];
   return (
     <div aria-hidden="true" className="relative mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-0">
@@ -25,7 +25,7 @@ function BuildVisual() {
           </div>
           {i < nodes.length - 1 && (
             <svg viewBox="0 0 40 8" className="mx-1 hidden h-2 w-8 shrink-0 sm:block">
-              <line x1="0" y1="4" x2="40" y2="4" stroke="#8A2BA8" strokeWidth="2" className="dash-flow" />
+              <line x1="0" y1="4" x2="40" y2="4" style={{ stroke: "var(--brand-500)" }} strokeWidth="2" className="dash-flow" />
             </svg>
           )}
         </div>

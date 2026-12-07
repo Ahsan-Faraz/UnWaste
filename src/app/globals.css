@@ -1,46 +1,27 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
-/* ---------- Design tokens ---------- */
+/* ---------- Design tokens ----------
+   Palette colours (brand, primary, night, neutrals, leak) are injected by the layout
+   from config/themes.ts, so the whole page can switch palettes in one place. */
 :root {
-  --ink-900: #170c1f;
-  --ink-700: #3b2a48;
-  --text-body: #4e4458;
-  --text-muted: #6e6479;
   --bg: #ffffff;
-  --bg-soft: #f8f6fa;
-  --border: #e9e4ee;
-
-  /* Brand: NovaSphere purple. 700 is the parent company's exact colour (AA with white text). */
-  --brand-700: #4e0c62;
-  --brand-600: #6a1b84;
-  --brand-500: #8a2ba8;
-  --brand-400: #a452c4;
-  --brand-300: #c38be0;
-  --brand-200: #ddbdf0;
-  --brand-100: #f1e4f8;
-  --accent-400: #e0a3f5;
-
-  --leak-800: #9a3412; /* AA-safe text on leak-100 */
-  --leak-700: #c2410c; /* AA-safe text on white */
-  --leak-500: #f97316;
-  --leak-100: #ffedd5;
   --coral-600: #dc2626; /* AA-safe error text */
   --coral-500: #ef4444;
-
   --gold-400: #f5b83d;
-
-  /* Dark backgrounds (hero sky, proof, form panel, final CTA): NovaSphere purple-black. */
-  --night-deep: #050208;
-  --night: #0f0716;
-  --night-tint: #36124a;
-  --sky-glow: rgb(110 22 138 / 0.55); /* purple light in the dark skies */
   --header-h: 4.5rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-night: var(--night);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-brand-900: var(--brand-900);
+  --color-brand-800: var(--brand-800);
+  --color-brand-50: var(--brand-50);
+  --color-leak-300: var(--leak-300);
   --color-ink-900: var(--ink-900);
   --color-ink-700: var(--ink-700);
   --color-body: var(--text-body);

@@ -76,12 +76,12 @@ export function Hero() {
       {/* The stage: horizon, still water, the droplet and its reflection */}
       <div aria-hidden="true" className="pointer-events-none relative min-h-[clamp(140px,27svh,420px)] flex-1 [@media(max-height:640px)]:min-h-[120px]">
         {/* Light rising from the horizon behind the droplet */}
-        <div className="absolute bottom-[44%] left-1/2 aspect-[2/1] w-[min(1000px,160vw)] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(164_82_196/0.32),transparent)]" />
+        <div className="absolute bottom-[44%] left-1/2 aspect-[2/1] w-[min(1000px,160vw)] -translate-x-1/2 translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand-400)_32%,transparent),transparent)]" />
 
         {/* Water: bright at the horizon, fading to the page below */}
-        <div className="absolute inset-x-0 bottom-0 h-[44%] bg-[linear-gradient(180deg,#3A0F4C_0%,#6A1B84_16%,#A452C4_36%,#DDBDF0_64%,#FAF5FC_86%,#FFFFFF_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-[44%] bg-[linear-gradient(180deg,var(--brand-800)_0%,var(--brand-600)_16%,var(--brand-400)_36%,var(--brand-200)_64%,var(--brand-50)_86%,#FFFFFF_100%)]" />
         {/* Haze where sea meets sky */}
-        <div className="absolute inset-x-0 bottom-[44%] h-[18%] bg-[linear-gradient(180deg,transparent,rgb(138_43_168/0.18))]" />
+        <div className="absolute inset-x-0 bottom-[44%] h-[18%] bg-[linear-gradient(180deg,transparent,color-mix(in_srgb,var(--brand-500)_18%,transparent))]" />
         <div className="absolute inset-x-0 bottom-[44%] h-px bg-gradient-to-r from-transparent via-brand-200/70 to-transparent" />
 
         {/* Rings spreading slowly from where the droplet rests */}

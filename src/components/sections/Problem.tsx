@@ -68,7 +68,7 @@ export function Problem() {
           <div aria-hidden="true" className="absolute inset-x-0 top-7 hidden items-center gap-3 lg:flex">
             <PipeEnd label="Revenue in" />
             <div className="relative h-3 flex-1 overflow-hidden rounded-full bg-line">
-              <div className="pipe-fill absolute inset-0 origin-left rounded-full bg-[linear-gradient(90deg,#6A1B84_0%,#8A2BA8_35%,#C38BE0_70%,#FDBA74_100%)] [clip-path:polygon(0_0,100%_30%,100%_70%,0_100%)]" />
+              <div className="pipe-fill absolute inset-0 origin-left rounded-full bg-[linear-gradient(90deg,var(--brand-600)_0%,var(--brand-500)_35%,var(--brand-300)_70%,var(--leak-300)_100%)] [clip-path:polygon(0_0,100%_30%,100%_70%,0_100%)]" />
             </div>
             <PipeEnd label="Margin left" faded />
           </div>
@@ -76,7 +76,7 @@ export function Problem() {
           {/* Mobile/tablet: vertical pipe */}
           <div aria-hidden="true" className="absolute top-0 bottom-0 left-7 flex w-0 flex-col items-center lg:hidden">
             <div className="relative w-3 flex-1 overflow-hidden rounded-full bg-line">
-              <div className="pipe-fill absolute inset-0 origin-top rounded-full bg-[linear-gradient(180deg,#6A1B84_0%,#8A2BA8_35%,#C38BE0_70%,#FDBA74_100%)]" />
+              <div className="pipe-fill absolute inset-0 origin-top rounded-full bg-[linear-gradient(180deg,var(--brand-600)_0%,var(--brand-500)_35%,var(--brand-300)_70%,var(--leak-300)_100%)]" />
             </div>
           </div>
 
@@ -88,7 +88,7 @@ export function Problem() {
                 style={{ "--i": i } as CSSProperties}
               >
                 <div className="leak-node relative">
-                  <span className="relative z-10 inline-flex size-14 items-center justify-center rounded-full bg-white text-leak-700 shadow-[0_0_0_6px_white,0_0_0_7px_rgb(249_115_22/0.35),0_8px_20px_-6px_rgb(249_115_22/0.45)]">
+                  <span className="relative z-10 inline-flex size-14 items-center justify-center rounded-full bg-white text-leak-700 shadow-[0_0_0_6px_white,0_0_0_7px_color-mix(in_srgb,var(--leak-500)_35%,transparent),0_8px_20px_-6px_color-mix(in_srgb,var(--leak-500)_45%,transparent)]">
                     <leak.icon className="size-6" strokeWidth={1.75} aria-hidden="true" />
                   </span>
                   <Drips />
@@ -123,7 +123,7 @@ export function Problem() {
                 preserveAspectRatio="none"
                 className="draw-line absolute -bottom-2 left-0 h-3 w-full"
               >
-                <path d="M3 14C40 6 90 4 197 9" fill="none" stroke="#F97316" strokeWidth="4" strokeLinecap="round" />
+                <path d="M3 14C40 6 90 4 197 9" fill="none" style={{ stroke: "var(--leak-500)" }} strokeWidth="4" strokeLinecap="round" />
               </svg>
             </span>
           </p>

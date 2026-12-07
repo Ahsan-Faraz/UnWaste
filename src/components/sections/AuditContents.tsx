@@ -20,7 +20,7 @@ function Tick({ i }: { i: number }) {
   return (
     <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-100">
       <svg viewBox="0 0 24 24" className="tick size-4" style={{ "--i": i } as CSSProperties} aria-hidden="true">
-        <path d="m6 12.5 4 4 8-9" fill="none" stroke="#4E0C62" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="m6 12.5 4 4 8-9" fill="none" style={{ stroke: "var(--brand-700)" }} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </span>
   );

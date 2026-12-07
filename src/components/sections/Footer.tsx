@@ -72,7 +72,7 @@ export async function Footer() {
       {/* Giant see-through wordmark */}
       <div aria-hidden="true" className="pointer-events-none mt-10 select-none md:mt-8">
         <p
-          className="-mb-[0.08em] text-center font-display text-[22vw] leading-[0.85] font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_rgb(78_12_98/0.22)] [background-clip:text] [-webkit-background-clip:text] bg-[linear-gradient(180deg,rgb(138_43_168/0.30)_0%,rgb(138_43_168/0.04)_80%)] min-[1440px]:text-[320px]"
+          className="-mb-[0.08em] text-center font-display text-[22vw] leading-[0.85] font-extrabold tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,var(--brand-700)_22%,transparent)] [background-clip:text] [-webkit-background-clip:text] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--brand-500)_30%,transparent)_0%,color-mix(in_srgb,var(--brand-500)_4%,transparent)_80%)] min-[1440px]:text-[320px]"
         >
           Unwaste
         </p>

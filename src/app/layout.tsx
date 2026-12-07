@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { siteConfig } from "@/config/site";
+import { themeCss, themePreviewScript, themes } from "@/config/themes";
 import "./globals.css";
 
 const inter = Inter({
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#050208",
+  themeColor: themes[siteConfig.theme].nightDeep,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -64,10 +65,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        {/* Enables scroll-in animations only when JS runs, so content is never hidden without it. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
+        {/* Turns on scroll-in animations (only when JS runs) and applies a ?theme= preview before first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: themePreviewScript }} />
+        {/* Palette colours as CSS variables (config/themes.ts) */}
+        <style dangerouslySetInnerHTML={{ __html: themeCss(siteConfig.theme) }} />
       </head>
       <body>
         {children}

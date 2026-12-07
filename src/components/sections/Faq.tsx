@@ -92,7 +92,7 @@ export function Faq() {
                     <span
                       className={cn(
                         "inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-300",
-                        isOpen ? "rotate-45 bg-brand-700 text-white" : "bg-brand-100 text-brand-700",
+                        isOpen ? "rotate-45 bg-primary text-on-primary" : "bg-brand-100 text-brand-700",
                       )}
                     >
                       <Plus className="size-4" strokeWidth={2} aria-hidden="true" />

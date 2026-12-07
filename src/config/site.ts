@@ -5,11 +5,19 @@
  * A value still wrapped in [brackets] counts as "not configured":
  * the matching script or embed is skipped instead of loading with a fake ID.
  */
+import type { ThemeId } from "./themes";
+
 export const siteConfig = {
   /** Public URL of the deployed page (used for Open Graph / canonical URLs). */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   name: "Unwaste for Marketing",
+
+  /**
+   * Colour palette (see config/themes.ts): "gold" | "signal" | "ocean" | "volt" | "nova".
+   * Any palette can be previewed on the page with ?theme=<id>, e.g. /?theme=gold.
+   */
+  theme: "signal" as ThemeId,
   company: "NovaSphere",
   companyUrl: "https://nova-sphere.co",
   companyDomain: "nova-sphere.co",

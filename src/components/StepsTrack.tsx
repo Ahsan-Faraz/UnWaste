@@ -81,7 +81,7 @@ export function StepsTrack() {
               className={cn(
                 "relative z-10 inline-flex size-14 items-center justify-center rounded-2xl ring-8 ring-white transition-[background-color,color,box-shadow,transform] duration-500",
                 lit
-                  ? "scale-100 bg-brand-700 text-white shadow-[0_10px_24px_-8px_rgb(106_27_132/0.6)]"
+                  ? "scale-100 bg-primary text-on-primary shadow-[0_10px_24px_-8px_color-mix(in_srgb,var(--brand-600)_60%,transparent)]"
                   : "scale-90 bg-soft text-muted",
               )}
             >
@@ -95,7 +95,7 @@ export function StepsTrack() {
                     "font-display text-[56px] leading-none font-bold tracking-[-0.04em] transition-colors duration-700 lg:text-[88px]",
                     lit ? "text-brand-600" : "text-transparent",
                   )}
-                  style={{ WebkitTextStroke: lit ? "0px transparent" : "1.5px #D0D5DD" }}
+                  style={{ WebkitTextStroke: lit ? "0px transparent" : "1.5px var(--border)" }}
                 >
                   0{i + 1}
                 </span>

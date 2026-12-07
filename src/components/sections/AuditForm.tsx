@@ -147,7 +147,7 @@ function NextSteps() {
     <aside className="relative isolate overflow-hidden bg-night p-6 text-white sm:p-8 md:p-10">
       <div
         aria-hidden="true"
-        className="absolute -bottom-32 -left-20 -z-10 size-[420px] bg-[radial-gradient(closest-side,rgb(138_43_168/0.35),transparent)]"
+        className="absolute -bottom-32 -left-20 -z-10 size-[420px] bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--primary)_35%,transparent),transparent)]"
       />
       <p className="text-[11px] font-semibold tracking-[0.08em] text-brand-300 uppercase">What happens next</p>
       <ol className="relative mt-6 space-y-6">
@@ -410,7 +410,7 @@ export function AuditForm() {
                   type="submit"
                   disabled={status === "submitting"}
                   aria-busy={status === "submitting"}
-                  className="mt-7 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-brand-700 text-base font-semibold text-white transition-[background-color,box-shadow] duration-200 hover:bg-[#3e0950] hover:shadow-[0_0_0_4px_rgb(138_43_168/0.18),0_10px_28px_-6px_rgb(138_43_168/0.55)] disabled:cursor-wait disabled:opacity-80"
+                  className="mt-7 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary text-base font-semibold text-on-primary transition-[background-color,box-shadow] duration-200 hover:bg-primary-hover hover:shadow-[0_0_0_4px_color-mix(in_srgb,var(--primary)_18%,transparent),0_10px_28px_-6px_color-mix(in_srgb,var(--primary)_55%,transparent)] disabled:cursor-wait disabled:opacity-80"
                 >
                   {status === "submitting" ? (
                     <>

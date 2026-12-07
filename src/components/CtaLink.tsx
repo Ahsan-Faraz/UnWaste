@@ -6,7 +6,7 @@ import { cn } from "./ui";
 
 const variants = {
   primary:
-    "bg-brand-700 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(78_12_98/0.3)] hover:bg-[#3e0950] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_rgb(138_43_168/0.18),0_12px_28px_-8px_rgb(138_43_168/0.6)]",
+    "bg-primary text-on-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_color-mix(in_srgb,var(--primary)_30%,transparent)] hover:bg-primary-hover hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_0_0_4px_color-mix(in_srgb,var(--primary)_18%,transparent),0_12px_28px_-8px_color-mix(in_srgb,var(--primary)_60%,transparent)]",
   white:
     "bg-white text-ink-900 shadow-[0_1px_2px_rgb(0_0_0/0.08)] hover:shadow-[0_0_0_4px_rgb(255_255_255/0.18),0_12px_32px_-8px_rgb(0_0_0/0.4)]",
 } as const;

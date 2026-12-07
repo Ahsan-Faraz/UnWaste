@@ -50,7 +50,7 @@ export function Proof() {
       />
       <div
         aria-hidden="true"
-        className="absolute -top-40 left-1/2 -z-10 h-[520px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(138_43_168/0.22),transparent)]"
+        className="absolute -top-40 left-1/2 -z-10 h-[520px] w-[1100px] -translate-x-1/2 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--brand-500)_22%,transparent),transparent)]"
       />
 
       <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-6">

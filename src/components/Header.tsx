@@ -23,7 +23,7 @@ export function Header() {
         className={cn(
           "pointer-events-auto flex h-14 w-full items-center justify-between rounded-full pr-2 pl-4 transition-[max-width,background-color,box-shadow,border-color] duration-500 ease-[var(--ease-out)] sm:pl-5",
           scrolled
-            ? "max-w-[880px] border border-white/60 bg-white/75 shadow-[0_8px_32px_-8px_rgb(23_12_31/0.18)] backdrop-blur-xl"
+            ? "max-w-[880px] border border-white/60 bg-white/75 shadow-[0_8px_32px_-8px_color-mix(in_srgb,var(--ink-900)_18%,transparent)] backdrop-blur-xl"
             : "max-w-[1180px] border border-transparent bg-transparent",
         )}
       >

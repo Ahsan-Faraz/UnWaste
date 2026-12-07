@@ -209,9 +209,9 @@ export function MockWindow({
     <div className={cn("overflow-hidden rounded-[20px] border border-line bg-white shadow-window", className)}>
       <div className="flex items-center gap-3 border-b border-line bg-soft/80 px-4 py-3">
         <span aria-hidden="true" className="flex gap-1.5">
-          <span className="size-2.5 rounded-full bg-[#D9CCE2]" />
-          <span className="size-2.5 rounded-full bg-[#D9CCE2]" />
-          <span className="size-2.5 rounded-full bg-[#D9CCE2]" />
+          <span className="size-2.5 rounded-full bg-[var(--border)]" />
+          <span className="size-2.5 rounded-full bg-[var(--border)]" />
+          <span className="size-2.5 rounded-full bg-[var(--border)]" />
         </span>
         <span className="truncate text-xs font-medium text-muted">{title}</span>
       </div>

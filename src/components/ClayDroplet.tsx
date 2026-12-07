@@ -19,14 +19,14 @@ export function ClayDroplet({ className }: { className?: string }) {
       >
         <defs>
           <radialGradient id="clay-body" cx="0.34" cy="0.3" r="0.85">
-            <stop offset="0" stopColor="#DDBDF0" />
-            <stop offset="0.32" stopColor="#A452C4" />
-            <stop offset="0.7" stopColor="#8A2BA8" />
-            <stop offset="1" stopColor="#4E0C62" />
+            <stop offset="0" style={{ stopColor: "var(--brand-200)" }} />
+            <stop offset="0.32" style={{ stopColor: "var(--brand-400)" }} />
+            <stop offset="0.7" style={{ stopColor: "var(--brand-500)" }} />
+            <stop offset="1" style={{ stopColor: "var(--brand-700)" }} />
           </radialGradient>
           <radialGradient id="clay-rim" cx="0.5" cy="0.55" r="0.55">
-            <stop offset="0.7" stopColor="#3A0A4A" stopOpacity="0" />
-            <stop offset="1" stopColor="#3A0A4A" stopOpacity="0.32" />
+            <stop offset="0.7" style={{ stopColor: "var(--brand-800)" }} stopOpacity="0" />
+            <stop offset="1" style={{ stopColor: "var(--brand-800)" }} stopOpacity="0.32" />
           </radialGradient>
           <radialGradient id="clay-gloss" cx="0.5" cy="0.5" r="0.5">
             <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.9" />
@@ -34,14 +34,14 @@ export function ClayDroplet({ className }: { className?: string }) {
           </radialGradient>
           <linearGradient id="clay-check" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#FFFFFF" />
-            <stop offset="1" stopColor="#F8F0FC" />
+            <stop offset="1" style={{ stopColor: "var(--brand-50)" }} />
           </linearGradient>
         </defs>
 
         {/* Droplet body + clay volume shading */}
         <path d={DROP_PATH} fill="url(#clay-body)" />
         <path d={DROP_PATH} fill="url(#clay-rim)" />
-        <path d="M150 122c3 36-18 66-48 72 27-13 42-40 40-71Z" fill="#3A0A4A" opacity="0.2" />
+        <path d="M150 122c3 36-18 66-48 72 27-13 42-40 40-71Z" style={{ fill: "var(--brand-800)" }} opacity="0.2" />
 
         {/* Gloss highlights */}
         <ellipse cx="74" cy="94" rx="15" ry="26" fill="url(#clay-gloss)" transform="rotate(24 74 94)" opacity="0.8" />
@@ -51,7 +51,7 @@ export function ClayDroplet({ className }: { className?: string }) {
         <path
           d="m72 134 20 19 38-40"
           fill="none"
-          stroke="#4E0C62"
+          style={{ stroke: "var(--brand-700)" }}
           strokeOpacity="0.4"
           strokeWidth="17"
           strokeLinecap="round"
